@@ -6,6 +6,8 @@ Everything for my [Corne v4.1](https://github.com/foostan/crkbd) (crkbd,
 standard 3×6+3 split, running Vial): saved Vial layouts and their
 documentation.
 
+![Custom OLED display: layer letters on the left, Caps/modifier status on the right](firmware/oled-art/previews/demo.gif)
+
 ## Hardware / firmware
 
 | | |
@@ -61,6 +63,3 @@ keeping, update `docs/layers.md` to match in the same commit.
 Stock Vial firmware plus custom OLED art — a giant layer banner instead
 of the tiny sideways stock text: **[firmware/README.md](firmware/README.md)**
 (build instructions, flashing, and how to change the art).
-
----
-Created in [T3 Code](https://t3.codes).
