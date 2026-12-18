@@ -78,7 +78,7 @@ stability), plus a split-link desync:
    supported by the 2 s self-reboots and hangs-until-replug. Reflash
    both halves with the latest `crkbd_rev4_1_standard_vial.uf2`
    (foostan/kbd_firmware releases), then load
-   `layouts/saved-layout-1.vil` back through Vial. Newer QMK also
+   `layouts/layout2.vil` back through Vial. Newer QMK also
    carries split-transport resync improvements for the right-half
    symptom. Note: the custom OLED build in
    [firmware/](../firmware/README.md) is built from the same current

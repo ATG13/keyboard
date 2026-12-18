@@ -1,62 +1,70 @@
-corne v4.1 — Vial layers (saved layout 1)
-=========================================
+corne v4.1 — Vial layers (layout2)
+==================================
 
 Board: foostan Corne v4.1, standard 3×6+3 (42 keys) plus the four optional
 EX pads, Vial firmware (`crkbd_rev4_1_standard_vial` from foostan/kbd_firmware).
-Keycode source of truth: `layouts/saved-layout-1.vil`.
+Keycode source of truth: `layouts/layout2.vil`.
+
+Layer names:
+
+    0  base        (bas)  default
+    1  navigation  (nav)  MO(1), hold LEFT MIDDLE thumb
+    2  expressions (exp)  MO(2), hold RIGHT MIDDLE thumb
+    3  number      (num)  no trigger assigned yet
+    4  view tag    (vit)  MO(4), hold LEFT OUTER thumb
+    5  move tag    (mvt)  MO(5), hold RIGHT OUTER thumb
 
 Everything on this keyboard happens in firmware: kanata excludes the device
 (`config.kbd`: `linux-dev-names-exclude ("foostan Corne v4")`). The OS session
-layout is xkb `colemak_swap` (Colemak + Caps↔Backspace swap), which applies to
-the Corne like any other keyboard — the firmware speaks plain QWERTY and the
-OS prints Colemak.
+layout is xkb `colemak_swap` (Colemak on standard key positions — CapsLock is
+Caps Lock, Backspace is Backspace), which applies to the Corne like any other
+keyboard — the firmware speaks plain QWERTY and the OS prints Colemak.
 
-The base layer deliberately mirrors the kanata setup used on the other
-keyboards (see `~/.config/kanata/config.kbd` and its `layers.txt`): the same
-physical home-row-mod positions, the same modifiers, the same printed Colemak
-letters. Muscle memory is meant to transfer 1:1 between boards.
+The base layer keeps the same home-row-mod positions and modifiers as the
+kanata setup used on the other keyboards (see `~/.config/kanata/config.kbd`
+and its `layers.txt`): muscle memory is meant to transfer 1:1 between boards.
 
 ---------------------------------------------------------------------------
 Notation
 ---------------------------------------------------------------------------
 
-  Rows are drawn as the physical board: left half pinky→index, right half
-  index→pinky. Both halves serialize in the .vil the other way (col 0 =
-  pinky/outer), so the right half reads backwards there — see the matrix
-  reference at the bottom.
+  Diagrams show the physical board: left half pinky→index, then the optional
+  EX pads (left EX then right EX), then right half index→pinky. The bottom
+  row has no EX positions (`·` = no key). Thumbs are shown left outer→inner,
+  then right inner→outer.
 
-  —     physical key, unassigned (KC_NO; drawn where the position exists)
-  X†M   mod-tap (QMK *_T): tap = X, hold = modifier M
+  —     assigned dead key (KC_NO)
+  ·     no key position on that row
   _     KC_TRNS: transparent, falls through to the same key in BASE
+  X†M   mod-tap (QMK *_T): tap = X, hold = modifier M
   MO(n) momentary layer n while held
-  —¹    position has no key (-1 in the .vil)
-  [EX]  the v4 PCB's optional pads flanking the center gap (L/R-EX1 at top-row
-        height, L/R-EX2 at home-row height). Usable as keys or encoders;
-        entries are inert if the build leaves them unpopulated.
-
-  Mods: S = shift, C = ctrl, M = meta/super, A = alt; L/R = left/right.
+  KPn   QMK keypad keycode (KC_KP_n)
+  BL-   BL_DEC (QMK backlight decrease);  BL+ = BL_INC (increase)
+  M     meta/super;  A = alt;  C = ctrl;  S = shift;  L/R = left/right
+        M-1 = GUI+1;  SM-1 = Shift+GUI+1;  M-Esc = GUI+Esc
   e.g. `a†LS` = tap prints `a`, hold = Left Shift.
 
-  "Printed" = what xkb colemak_swap types for the position. Except where
-  noted, printed letters are shown and firmware keycodes are in the .vil.
+  Printed letters follow Colemak from QWERTY positions: left A S D F print
+  a r s t; right H J K L print h n e i; right bottom N M , . / print
+  k m , . /.
 
 ---------------------------------------------------------------------------
-BASE  (layer 0, default)
+LAYER 0 — base (bas), default
 ---------------------------------------------------------------------------
 
-+------+-----+-----+-----+-----+-----+          +-----+-----+-----+-----+-----+-----+-----+
-| Tab  |  q  |  w  |  f  |  p  |  g  |          |  j  |  l  |  u  |  y  |  ;  |  —  |     |
-+------+-----+-----+-----+-----+-----+          +-----+-----+-----+-----+-----+-----+-----+
-|Caps* |  a  |  r  |  s  |  t  |  d  | [EX2]    |     |  h  |  n  |  e  |  i  |  o  |Enter|
-|      | a†LS| r†LC| s†LM| t†LA|     |          |     |     | n†RA| e†RM| i†RC| o†RS|     |
-+------+-----+-----+-----+-----+-----+          +-----+-----+-----+-----+-----+-----+-----+
-| Esc  |  z  |  x  |  c  |  v  |  b  |          |  n  |  m  |  ,  |  .  |  /  |  —  |     |
-+------+-----+-----+-----+-----+-----+          +-----+-----+-----+-----+-----+-----+-----+
-              [MO4] [MO1] [Space]      [Space] [MO2] [MO5]
++-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+
+| Tab |  q  |  w  |  f  |  p  |  g  |  —  |  —  |  j  |  l  |  u  |  y  |  ;  |Caps |
++-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+
+|BSpc |a†LS |r†LC |s†LM |t†LA |  d  |  —  |  —  |  h  |n†RA |e†RM |i†RC |o†RS |Enter|
++-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+
+| Esc |  z  |  x  |  c  |  v  |  b  |  ·  |  ·  |  k  |  m  |  ,  |  .  |  /  |  '  |
++-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+
+thumbs: L: [MO4] [MO1] [Space]   R: [Space] [MO2] [MO5]
 
-   * Caps* = firmware sends KC_CAPSLOCK; the OS colemak_swap layout turns it
-     into Backspace. This is how the Corne gets a backspace on the cheap —
-     there is no KC_BSPC anywhere in the firmware.
+  * Outer pinky columns: left = Tab / Backspace / Esc; right = Caps Lock /
+    Enter / ' (apostrophe; Shift gives "). Backspace is sent directly as
+    KC_BSPACE; the OS layout does not swap Caps and Backspace.
+  * EX pads are unassigned (KC_NO) in BASE.
 
 Home-row mods (same positions and modifiers as kanata):
 
@@ -71,96 +79,127 @@ Home-row mods (same positions and modifiers as kanata):
     L          i                 i          RCtrl
     ;          o                 o          RShift
 
-Thumbs (both halves, outer→inner): MO4/MO5 = outer, MO1/MO2 = middle,
-Space = inner. Space is duplicated on both halves.
-
-EX pads: unassigned in BASE. The right half's outer pinky column is also
-unassigned except Enter (top: —, home: Enter, bottom: —).
+Thumbs (left outer→inner, right inner→outer): MO4, MO1, Space on the left;
+Space, MO2, MO5 on the right. Space is duplicated on both halves.
 
 ---------------------------------------------------------------------------
-LAYER 1  (MO(1), hold LEFT MIDDLE thumb) — numbers + navigation
+LAYER 1 — navigation (nav), MO(1) hold LEFT MIDDLE thumb
 ---------------------------------------------------------------------------
 
-+------+-----+-----+-----+-----+-----+          +-----+-----+-----+-----+-----+-----+-----+
-|  `   |  1  |  2  |  3  |  4  |  5  | LCtrl    |     |  6  |  7  |  8  |  9  |  0  |  —  |
-+------+-----+-----+-----+-----+-----+  [EX1]  RCtrl+-----+-----+-----+-----+-----+-----+-----+
-|Caps* |  _  |  _  |  _  |  _  |  —  | LAlt     |     |  ←  |  ↓  |  ↑  |  →  |  —  | Del |
-|      | LS† | LC† | LM† | LA† |     |  [EX2]  RAlt|     |     |     |     |     |     |     |
-+------+-----+-----+-----+-----+-----+          +-----+-----+-----+-----+-----+-----+-----+
-|  —   |  —  |  —  |  —  |  —  |  —  |          |Home |PgDn |PgUp | End |  —  |  —  |     |
-+------+-----+-----+-----+-----+-----+          +-----+-----+-----+-----+-----+-----+-----+
++-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+
+|  `  | KP1 | KP2 | KP3 | KP4 | KP5 |LCtrl|RCtrl| KP6 | KP7 | KP8 | KP9 | KP0 |  —  |
++-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+
+|BSpc |a†LS |r†LC |s†LM |t†LA |PrtSc|LAlt |RAlt |  ←  |  ↓  |  ↑  |  →  |Mute |Enter|
++-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+
+| Del | MPv | Ply | MNx | V-  | V+  |  ·  |  ·  |Home |PgDn |PgUp | End | BL- | BL+ |
++-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+
+thumbs: L: [MO4] [MO1] [Space]   R: [Space] [MO2] [MO5]
 
-  * The number row reads left-to-right across the board: 1–5 on the left
-    (Q–T positions), 6–0 on the right (Y–P positions, 6 innermost).
-  * Left home row stays transparent: the BASE home-row mods keep working
-    while the layer is held (G position is dead).
-  * Arrows sit on the exact positions of kanata's NAV layer: H←, J↓, K↑,
-    L→ (vim-style, on the HJKL hardware keys). Unlike kanata's NAV they
-    are plain arrows — no Alt is held, so no release-key trickery needed.
-  * Del takes Enter's position; Home/PgDn/PgUp/End run index→pinky on the
-    bottom right row.
-  * Caps* is still the xkb-swapped Backspace.
-  * Thumb keys are KC_NO while the layer is held (no accidental stacking).
-
----------------------------------------------------------------------------
-LAYER 2  (MO(2), hold RIGHT MIDDLE thumb) — shifted symbols
----------------------------------------------------------------------------
-
-+------+-----+-----+-----+-----+-----+          +-----+-----+-----+-----+-----+-----+-----+
-|  —   |  !  |  @  |  #  |  $  |  %  | LCtrl    |     |  ^  |  &  |  *  |  `  |  ~  |  —  |
-+------+-----+-----+-----+-----+-----+  [EX1]  RCtrl+-----+-----+-----+-----+-----+-----+-----+
-|  —   |  —  |  —  |  —  |  —  |  —  | LAlt     |     |  —  |  —  |  —  |  —  |  —  |  —  |
-|      |     |     |     |     |     |  [EX2]  RAlt|     |     |     |     |     |     |     |
-+------+-----+-----+-----+-----+-----+          +-----+-----+-----+-----+-----+-----+-----+
-|  —   |  —  |  —  |  —  |  —  |  —  |          |  —  |  —  |  —  |  —  |  —  |  —  |     |
-+------+-----+-----+-----+-----+-----+          +-----+-----+-----+-----+-----+-----+-----+
-
-  * Symbol row reads ! @ # $ % ^ & * ` ~ across the board, matching the
-    number row. The 9- and 0-positions are remapped: instead of ( and ),
-    they give ` and ~.
-  * No home-row mods here (nothing transparent) — hold the layer only as
-    long as needed to type the symbol.
+  * Top row: ` on the left outer pinky; keypad digits 1–5 on the left,
+    6–0 on the right (KC_KP_1…KC_KP_0; the host treats them as keypad keys,
+    so digits depend on NumLock). Outer right pinky is dead.
+  * EX pads give the four modifiers: left EX1/EX2 = LCtrl/LAlt, right
+    EX1/EX2 = RCtrl/RAlt.
+  * Left home row: outer pinky is Backspace; the four home-row mod-tap
+    positions (physical A, S, D, F) are KC_TRNS (drawn as the effective
+    BASE values: a/r/s/t with their mod-taps); the inner G position is
+    Print Screen. The home-row mod-taps therefore still work while NAV is
+    held (e.g. hold S for LCtrl + G for Ctrl+PrtSc screenshot).
+  * Right home row: arrows sit on the physical H/J/K/L keys as ← ↓ ↑ →.
+    SCOLON position is Mute; outer pinky is Enter.
+  * Bottom left: Esc position is Delete; Z/X/C/V/B are Prev, Play, Next,
+    Vol−, Vol+. Bottom right inner→outer (six keys): Home, PgDn, PgUp,
+    End, BL_DEC, BL_INC (the last two are QMK backlight keys, not display
+    brightness).
+  * Thumbs repeat BASE (MO4/MO1/Space | Space/MO2/MO5) so other layers can
+    still be chorded; Space and Enter stay live.
 
 ---------------------------------------------------------------------------
-LAYER 4  (MO(4), hold LEFT OUTER thumb) — Super + numbers
+LAYER 2 — expressions (exp), MO(2) hold RIGHT MIDDLE thumb
 ---------------------------------------------------------------------------
 
-+------+-----+-----+-----+-----+-----+          +-----+-----+-----+-----+-----+-----+-----+
-|  —   | M-1 | M-2 | M-3 | M-4 | M-5 |          |     | M-6 | M-7 | M-8 | M-9 | M-0 |  —  |
-+------+-----+-----+-----+-----+-----+          +-----+-----+-----+-----+-----+-----+-----+
-|  —   |  —  |  —  |  —  |  —  |  —  |          |     |  —  |  —  |  —  |  —  |  —  |  —  |
-+------+-----+-----+-----+-----+-----+          +-----+-----+-----+-----+-----+-----+-----+
-|M-Esc |  —  |  —  |  —  |  —  |  —  |          |  —  |  —  |  —  |  —  |  —  |  —  |     |
-+------+-----+-----+-----+-----+-----+          +-----+-----+-----+-----+-----+-----+-----+
++-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+
+|  —  |  !  |  @  |  #  |  $  |  %  |LCtrl|RCtrl|  ^  |  &  |  *  |  (  |  )  |  —  |
++-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+
+|BSpc |  —  |  —  |  —  |  —  |  —  |LAlt |RAlt |  —  |  —  |  —  |  —  |  —  |Enter|
++-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+
+|  —  |  —  |  —  |  —  |  —  |  —  |  ·  |  ·  |  —  |  —  |  —  |  —  |  —  |  —  |
++-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+
+thumbs: L: [—] [—] [Space]   R: [Space] [_] [—]
 
-  * GUI+1..0 across the board (LGUI on the left, RGUI on the right, same
-    positions as the number row). M-Esc = GUI+Esc at the Esc position.
-  * EX pads are transparent — they fall through to BASE, where they are
-    KC_NO, i.e. dead on this layer.
-
----------------------------------------------------------------------------
-LAYER 5  (MO(5), hold RIGHT OUTER thumb) — Shift+Super + numbers
----------------------------------------------------------------------------
-
-+------+-----+-----+-----+-----+-----+          +-----+-----+-----+-----+-----+-----+-----+
-|  —   |SM-1 |SM-2 |SM-3 |SM-4 |SM-5 |          |     |SM-6 |SM-7 |SM-8 |SM-9 | M-0 |  —  |
-+------+-----+-----+-----+-----+-----+          +-----+-----+-----+-----+-----+-----+-----+
-|  —   |  —  |  —  |  —  |  —  |  —  |          |     |  —  |  —  |  —  |  —  |  —  |  —  |
-+------+-----+-----+-----+-----+-----+          +-----+-----+-----+-----+-----+-----+-----+
-| A-`  |  —  |  —  |  —  |  —  |  —  |          |  —  |  —  |  —  |  —  |  —  |A-`  |     |
-+------+-----+-----+-----+-----+-----+          +-----+-----+-----+-----+-----+-----+-----+
-
-  * SM = Shift+GUI (SGUI). Same positions as layer 4, but the 0-position
-    stays plain GUI+0 on both GUI layers (asymmetric on purpose or not —
-    it's plain RGUI(KC_0) in both layer 4 and layer 5).
-  * Alt+` at the outer bottom keys: LAlt+` on the left Esc position,
-    RAlt+` on the right outer bottom position.
+  * Top row is the shifted US number row across the physical Q–T / Y–P
+    positions: ! @ # $ % on the left, ^ & * ( ) on the right. The outer
+    pinky keys on both halves are dead.
+  * EX pads give LCtrl/LAlt and RCtrl/RAlt. Left outer home is Backspace,
+    right outer home is Enter, both inner thumbs are Space.
+  * Everything else is currently KC_NO. There are no punctuation, bracket,
+    operator, minus/equal, backslash, backtick/tilde or F-key bindings on
+    this layer yet.
+  * Right middle thumb is KC_TRNS, so the MO(2) key itself falls through to
+    BASE's MO(2).
 
 ---------------------------------------------------------------------------
-LAYER 3  — empty (spare)
+LAYER 3 — number (num), no trigger assigned
 ---------------------------------------------------------------------------
 
-All positions KC_NO. Reserved for future use.
++-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+
+|  —  |  —  |  —  |  —  |  —  |  —  |  —  |  —  |  —  | KP7 | KP8 | KP9 |  —  |  —  |
++-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+
+|  —  |  —  |  —  |  —  |  —  |  —  |  —  |  —  |  —  | KP4 | KP5 | KP6 |  —  |  —  |
++-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+
+|  —  |  —  |  —  |  —  |  —  |  —  |  ·  |  ·  |  —  | KP1 | KP2 | KP3 |  —  |  —  |
++-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+
+thumbs: L: [—] [_] [—]   R: [—] [—] [—]
+
+  * Layer 3 is currently unreachable: no key in any layer is MO(3), TG(3)
+    or TD(0). The unused tap-dance slot 0 contains TG(3), but no key uses
+    TD(0).
+  * Only the right half has bindings: keypad 7-8-9 / 4-5-6 / 1-2-3, with
+    the inner column and the two outer columns empty. Missing: KP_0,
+    decimal point, KP_Enter, and the arithmetic operators.
+  * Left half and all EX pads are dead.
+  * Left middle thumb is KC_TRNS, which falls through to BASE's MO(1);
+    other thumbs are KC_NO.
+
+---------------------------------------------------------------------------
+LAYER 4 — view tag (vit), MO(4) hold LEFT OUTER thumb
+---------------------------------------------------------------------------
+
++-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+
+|  —  | M-1 | M-2 | M-3 | M-4 | M-5 |  _  |  _  | M-6 | M-7 | M-8 | M-9 | M-0 |  —  |
++-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+
+| A-` |  —  |  —  |  —  |  —  |  —  |  _  |  _  |  —  |  —  |  —  |  —  |  —  |  —  |
++-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+
+|M-Esc|  —  |  —  |  —  |  —  |  —  |  ·  |  ·  |  —  |  —  |  —  |  —  |  —  |  —  |
++-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+
+thumbs: L: [—] [—] [—]   R: [—] [—] [—]
+
+  * Top row: Super+1…Super+5 on the left (LGUI), Super+6…Super+0 on the
+    right (RGUI). Outer pinky keys on both halves are dead. There is no
+    Mango bind for Super+0 in the current config.
+  * Left home outer (BSpc position) is Alt+`; left bottom outer (Esc
+    position) is Super+Esc (previous tag in Mango).
+  * EX pads are KC_TRNS (BASE has KC_NO there, so they are dead); all other
+    keys and thumbs are KC_NO.
+
+---------------------------------------------------------------------------
+LAYER 5 — move tag (mvt), MO(5) hold RIGHT OUTER thumb
+---------------------------------------------------------------------------
+
++-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+
+|  —  |SM-1 |SM-2 |SM-3 |SM-4 |SM-5 |  _  |  _  |SM-6 |SM-7 |SM-8 |SM-9 | M-0 |  —  |
++-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+
+|  —  |  —  |  —  |  —  |  —  |  —  |  _  |  _  |  —  |  —  |  —  |  —  |  —  |  —  |
++-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+
+|  —  |  —  |  —  |  —  |  —  |  —  |  ·  |  ·  |  —  |  —  |  —  |  —  |  —  |  —  |
++-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+
+thumbs: L: [—] [—] [—]   R: [—] [—] [—]
+
+  * Top row: Super+Shift+1…Super+Shift+5 on the left, Super+Shift+6…9 on
+    the right. The 0-position (P position) is asymmetric: it is plain
+    RGUI(KC_0) = Super+0, not SGUI(KC_0); the outer pinky keys are dead.
+  * EX pads are KC_TRNS (BASE has KC_NO there, so they are dead); all other
+    keys and thumbs are KC_NO.
 
 ---------------------------------------------------------------------------
 Differences vs the kanata setup (things to keep in mind)
@@ -178,13 +217,11 @@ Differences vs the kanata setup (things to keep in mind)
     Expect roughly the mirror-image tradeoff (chords favored over fast
     rolls). Worth a ydotool verification like the 2026-11-13 kanata one
     if same-hand rolls start producing modifiers.
-  * Caps/Backspace: on kanata keyboards the swap lives in xkb only, and
-    kanata never touches caps. On the Corne the firmware sends
-    KC_CAPSLOCK and leans on the same xkb swap for its backspace —
-    switching the OS layout group to plain us (the escape-hatch group)
-    makes that key an actual Caps Lock again.
+  * Caps/Backspace: xkb `colemak_swap` keeps standard CapsLock and
+    Backspace positions. The Corne sends KC_BSPACE directly at the left
+    outer home position and puts KC_CAPSLOCK on the right outer top key.
   * kanata is layout-agnostic (hardware keys); QMK keycodes go through
-    the OS layout too, so the "printed" column above only holds while the
+    the OS layout too, so the "printed" letters above only hold while the
     session layout is colemak_swap.
 
 ---------------------------------------------------------------------------

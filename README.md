@@ -16,14 +16,15 @@ documentation.
 | Firmware | Vial — `crkbd_rev4_1_standard_vial` from [foostan/kbd_firmware](https://github.com/foostan/kbd_firmware) |
 | USB name | `foostan Corne v4` |
 | Configured with | [Vial](https://get.vial.today/); layouts saved as `.vil` |
-| Layers | 6 (0–5); layer 3 is spare |
+| Layers | 6: base (bas), navigation (nav), expressions (exp), number (num), view tag (vit), move tag (mvt) |
 
 ## How the Corne fits this machine's input stack
 
 Keyboard input on this machine is already handled by two systems:
 
-- **xkb** — the session layout is `colemak_swap`: Colemak with a
-  Caps↔Backspace swap (`~/.config/xkb`, from
+- **xkb** — the session layout is `colemak_swap`: Colemak on standard
+  key positions (CapsLock is Caps Lock, Backspace is Backspace;
+  `~/.config/xkb`, from
   `~/Programs/configuration/dotfiles/dotfiles/xkb/.config/xkb`).
 - **kanata** — home-row mods + a NAV layer for the laptop/other keyboards
   (`~/.config/kanata/config.kbd`, from
@@ -40,10 +41,10 @@ same OS-side setup:
   modifiers as kanata's (QWERTY `A S D F` / `; L K J` →
   LSft/LCtl/LGui/LAlt and RSft/RCtl/RGui/RAlt), so muscle memory
   transfers between boards.
-- The left `Caps` position is a deliberate trick: firmware sends
-  `KC_CAPSLOCK`, and the OS `colemak_swap` layout turns it into
-  Backspace — a backspace key with zero firmware effort.
-- The HJKL arrows on MO(1) match kanata's NAV-layer positions.
+- The left outer home key sends `KC_BSPACE` directly; Caps Lock is on
+  the right outer top key (`KC_CAPSLOCK`), and `'` is on the right outer
+  bottom key.
+- The HJKL arrows on NAV (`MO(1)`) match kanata's NAV-layer positions.
 
 Full layer-by-layer reference (diagrams, matrix↔position map, differences
 vs kanata): **[docs/layers.md](docs/layers.md)**.
@@ -52,7 +53,8 @@ vs kanata): **[docs/layers.md](docs/layers.md)**.
 
 | File | Description |
 |---|---|
-| [layouts/saved-layout-1.vil](layouts/saved-layout-1.vil) | current layout (Vial's "saved layout 1", unmodified) |
+| [layouts/layout2.vil](layouts/layout2.vil) | current layout (bas / nav / exp / num / vit / mvt) |
+| [layouts/saved-layout-1.vil](layouts/saved-layout-1.vil) | previous layout (Vial's "saved layout 1") |
 
 Workflow: in Vial, *File → Save layout* → drop the `.vil` into `layouts/`
 and commit. Restore with *File → Load layout*. When a change is worth
